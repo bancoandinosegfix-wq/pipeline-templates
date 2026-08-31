@@ -1,0 +1,15 @@
+# Plantillas de pipelines reutilizables
+replicaCount: 3
+
+image:
+  repository: registry.bandino.local/pipeline-templates
+  tag: "2.3.0"
+
+resources:
+  requests: { cpu: 200m, memory: 256Mi }
+  limits: { cpu: "1", memory: 1Gi }
+
+autoscaling:
+  enabled: true
+  minReplicas: 3
+  maxReplicas: 10
